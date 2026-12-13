@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USB-MIDI to BLE-MIDI bridge - Web installer</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+    .sub { margin-top: 0; opacity: .75; }
+    .card { border: 1px solid #8884; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+    ol li { margin: .4rem 0; }
+    #unsupported { display: none; background: #e6a70022; border: 1px solid #e6a700; }
+    esp-web-install-button button {
+      font: inherit; font-weight: 600; padding: .7rem 1.4rem; border: 0; border-radius: 8px;
+      background: #0a7cff; color: #fff; cursor: pointer;
+    }
+    code { background: #8882; padding: .1rem .3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>USB-MIDI &harr; BLE-MIDI bridge</h1>
+  <p class="sub">Install the firmware on a LilyGO T-Display S3 straight from your browser.</p>
+
+  <div id="unsupported" class="card">
+    <strong>Your browser can't install firmware.</strong>
+    Please open this page in <strong>Chrome</strong> or <strong>Edge</strong> on a desktop computer
+    (Windows, macOS, Linux or ChromeOS). Firefox, Safari and phones are not supported.
+  </div>
+
+  <div class="card">
+    <ol>
+      <li>Plug the LilyGO T-Display S3 into your computer with a <strong>data</strong> USB-C cable (not a charge-only one).</li>
+      <li>Click <strong>Install</strong> below and pick the board's serial port in the list.</li>
+      <li>Wait about 30 seconds. The board restarts by itself and shows <code>MIDI USB &lt;-&gt; BLE MIDI</code>.</li>
+    </ol>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Install firmware</button>
+      <span slot="unsupported">Browser not supported.</span>
+      <span slot="not-allowed">This page must be served over HTTPS.</span>
+    </esp-web-install-button>
+  </div>
+
+  <div class="card">
+    <strong>Using it</strong>
+    <ul>
+      <li>Power on your BLE-MIDI device and make sure it is not connected to a phone or tablet.</li>
+      <li>Unplug the board from the computer, then connect it to your USB keyboard or piano with a USB-C OTG adapter or hub and power it from a battery or USB power bank.</li>
+      <li><strong>BOOT</strong> button: short press = next MIDI channel (1-16), hold 1 s = demo song.
+          <strong>KEY</strong> button: master volume (hold to ramp, each new press reverses direction).</li>
+      <li><strong>BOOT + KEY</strong> held together for 1 s: turn "BLE device &rarr; piano" on or off (notes sent by the BLE device are also played on the piano).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <strong>Install did not start?</strong>
+    <ul>
+      <li>Try another USB cable or port.</li>
+      <li>Put the board in download mode: hold <strong>BOOT</strong>, tap <strong>RST</strong>, release <strong>BOOT</strong>, then click Install again.</li>
+    </ul>
+  </div>
+
+  <p class="sub"><a href="https://github.com/fabfactory-studio/usb-midi-ble-bridge">Source code and documentation</a></p>
+
+  <script>
+    if (!("serial" in navigator)) document.getElementById("unsupported").style.display = "block";
+  </script>
+</body>
+</html>
