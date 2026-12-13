@@ -33,7 +33,10 @@
   <div class="card">
     <ol>
       <li>Plug the LilyGO T-Display S3 into your computer with a <strong>data</strong> USB-C cable (not a charge-only one).</li>
-      <li>Click <strong>Install</strong> below and pick the board's serial port in the list.</li>
+      <li>Click <strong>Install</strong> below. A window lists the serial ports: choose the one named
+          <strong>USB JTAG/serial debug unit (COMx)</strong> or <strong>USB Serial Device (COMx)</strong>,
+          then click <strong>Connect</strong>. If several are listed, unplug the board and click Install again:
+          the entry that disappears is the board.</li>
       <li>Wait about 30 seconds. The board restarts by itself and shows <code>MIDI USB &lt;-&gt; BLE MIDI</code>.</li>
     </ol>
     <esp-web-install-button manifest="manifest.json">

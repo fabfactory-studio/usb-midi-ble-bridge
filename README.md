@@ -11,7 +11,7 @@ phone would be. Status is shown on the built-in screen.
 1. Open the web installer: **https://fabfactory-studio.github.io/usb-midi-ble-bridge/**
    (Chrome or Edge on a desktop computer).
 2. Plug the T-Display S3 into your computer with a data USB-C cable.
-3. Click **Install firmware**, pick the board's port, wait ~30 s.
+3. Click **Install firmware**, pick **USB JTAG/serial debug unit (COMx)** or **USB Serial Device (COMx)** in the port window, then wait ~30 s.
 
 If it does not start: hold **BOOT**, tap **RST**, release **BOOT**, then try again.
 
